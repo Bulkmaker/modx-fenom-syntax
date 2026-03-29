@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "scopeName": "modx-fenom.injection.json-string",
-  "injectionSelector": "L:source.json string.quoted.double.json, L:source.json string.quoted.single.json",
+  "injectionSelector": "L:meta.embedded.block.json-ld.modx-fenom string.quoted.double.json, L:meta.embedded.block.json-ld.modx-fenom string.quoted.single.json, L:source.json string.quoted.double.json, L:source.json string.quoted.single.json, string.quoted.double.json - string.quoted.double.html - string.quoted.single.html",
   "patterns": [
     {
       "name": "meta.embedded.modx.tag.doublebracket.in-json",

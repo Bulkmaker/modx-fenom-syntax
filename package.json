@@ -2,7 +2,7 @@
   "name": "modx-fenom-syntax",
   "displayName": "MODX + Fenom Syntax",
   "description": "Syntax highlighting for MODX tags ([[...]], {{...}}) and Fenom templates in .tpl files.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "local",
   "private": true,
   "engines": {
