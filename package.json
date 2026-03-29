@@ -1,0 +1,40 @@
+{
+  "name": "modx-fenom-syntax",
+  "displayName": "MODX + Fenom Syntax",
+  "description": "Syntax highlighting for MODX tags ([[...]], {{...}}) and Fenom templates in .tpl files.",
+  "version": "0.1.2",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "modx-fenom",
+        "aliases": ["MODX Fenom", "modx-fenom"],
+        "extensions": [".tpl"],
+        "configuration": "./editor-extensions/modx-fenom-vscode/language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "modx-fenom",
+        "scopeName": "text.html.modx-fenom",
+        "path": "./editor-extensions/modx-fenom-vscode/syntaxes/modx-fenom.tmLanguage.json"
+      },
+      {
+        "scopeName": "modx-fenom.injection.json-string",
+        "path": "./editor-extensions/modx-fenom-vscode/syntaxes/modx-fenom-injection.tmLanguage.json",
+        "injectTo": ["text.html.modx-fenom"]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "modx-fenom",
+        "path": "./editor-extensions/modx-fenom-vscode/snippets/modx-fenom.code-snippets"
+      }
+    ]
+  }
+}
