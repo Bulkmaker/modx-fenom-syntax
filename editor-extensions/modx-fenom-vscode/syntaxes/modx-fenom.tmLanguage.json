@@ -1,0 +1,248 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MODX Fenom",
+  "scopeName": "text.html.modx-fenom",
+  "patterns": [
+    { "include": "text.html.basic" },
+    { "include": "#scriptBlocks" },
+    { "include": "#styleBlocks" },
+    { "include": "#fenomComment" },
+    { "include": "#modxTags" },
+    { "include": "#fenomTags" },
+    { "include": "#fenomVariables" },
+    { "include": "#fenomExpressions" },
+    { "include": "#fenomBareVariables" }
+  ],
+  "repository": {
+    "scriptBlocks": {
+      "patterns": [
+        {
+          "name": "meta.embedded.block.javascript.modx-fenom",
+          "begin": "(?i)(<script\\b[^>]*>)",
+          "beginCaptures": {
+            "1": { "name": "meta.tag.script.html" }
+          },
+          "end": "(?i)(</script\\s*>)",
+          "endCaptures": {
+            "1": { "name": "meta.tag.script.html" }
+          },
+          "patterns": [
+            { "include": "#fenomComment" },
+            { "include": "#modxTags" },
+            { "include": "#fenomTags" },
+            { "include": "#fenomVariables" },
+            { "include": "#fenomBraceHazards" },
+            { "include": "source.js" }
+          ]
+        }
+      ]
+    },
+    "styleBlocks": {
+      "patterns": [
+        {
+          "name": "meta.embedded.block.css.modx-fenom",
+          "begin": "(?i)(<style\\b[^>]*>)",
+          "beginCaptures": {
+            "1": { "name": "meta.tag.style.html" }
+          },
+          "end": "(?i)(</style\\s*>)",
+          "endCaptures": {
+            "1": { "name": "meta.tag.style.html" }
+          },
+          "patterns": [
+            { "include": "#fenomComment" },
+            { "include": "#modxTags" },
+            { "include": "#fenomTags" },
+            { "include": "#fenomVariables" },
+            { "include": "#fenomBraceHazards" },
+            { "include": "source.css" }
+          ]
+        }
+      ]
+    },
+    "fenomBraceHazards": {
+      "patterns": [
+        {
+          "name": "invalid.illegal.fenom.brace-hazard",
+          "match": "\\{[A-Za-z_]"
+        }
+      ]
+    },
+    "fenomComment": {
+      "patterns": [
+        {
+          "name": "comment.block.fenom",
+          "begin": "\\{\\*",
+          "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.fenom" } },
+          "end": "\\*\\}",
+          "endCaptures": { "0": { "name": "punctuation.definition.comment.end.fenom" } }
+        }
+      ]
+    },
+    "modxTags": {
+      "patterns": [
+        {
+          "name": "meta.embedded.modx.tag.doublebracket",
+          "begin": "\\[\\[",
+          "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.modx" } },
+          "end": "\\]\\]",
+          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.modx" } },
+          "patterns": [
+            {
+              "name": "keyword.operator.modx.uncached",
+              "match": "!"
+            },
+            {
+              "name": "keyword.operator.modx.placeholder",
+              "match": "\\+|\\*|#|\\^|~"
+            },
+            {
+              "name": "keyword.operator.modx.propertyPrefix",
+              "match": "&"
+            },
+            {
+              "name": "entity.name.function.modx",
+              "match": "(?<=\\[\\[!?)([A-Za-z_][A-Za-z0-9_:-]*)"
+            },
+            {
+              "name": "variable.other.modx.placeholder",
+              "match": "(?<=\\[\\[)(\\+|\\*|#|\\^|~)[A-Za-z0-9_.:-]+"
+            },
+            {
+              "name": "string.quoted.single.modx",
+              "begin": "'",
+              "end": "'",
+              "patterns": [{ "match": "\\\\'", "name": "constant.character.escape.modx" }]
+            },
+            {
+              "name": "string.quoted.double.modx",
+              "begin": "\"",
+              "end": "\"",
+              "patterns": [{ "match": "\\\\\"", "name": "constant.character.escape.modx" }]
+            },
+            {
+              "name": "constant.numeric.modx",
+              "match": "\\b\\d+(?:\\.\\d+)?\\b"
+            }
+          ]
+        },
+        {
+          "name": "meta.embedded.modx.tag.doublecurly",
+          "begin": "\\{\\{",
+          "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.modx" } },
+          "end": "\\}\\}",
+          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.modx" } },
+          "patterns": [
+            { "name": "entity.name.function.modx", "match": "([A-Za-z_][A-Za-z0-9_:-]*)" },
+            { "name": "keyword.operator.modx.propertyPrefix", "match": "&" },
+            { "name": "string.quoted.single.modx", "begin": "'", "end": "'" },
+            { "name": "string.quoted.double.modx", "begin": "\"", "end": "\"" }
+          ]
+        }
+      ]
+    },
+    "fenomVariables": {
+      "patterns": [
+        {
+          "name": "meta.embedded.fenom.variable",
+          "begin": "\\{(?=\\$)",
+          "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.fenom" } },
+          "end": "\\}",
+          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.fenom" } },
+          "patterns": [
+            { "name": "variable.other.fenom", "match": "\\$[A-Za-z_][A-Za-z0-9_]*" },
+            { "name": "keyword.operator.assignment.fenom", "match": "=" },
+            { "name": "keyword.operator.logical.fenom", "match": "==|!=|<=|>=|<|>" },
+            { "name": "keyword.operator.arithmetic.fenom", "match": "\\+|-|\\*|/|%|~" },
+            { "name": "keyword.operator.pipe.fenom", "match": "\\|" },
+            { "name": "support.function.fenom.filter", "match": "(?<=\\|)\\s*[A-Za-z_][A-Za-z0-9_]*" },
+            { "name": "punctuation.accessor.fenom", "match": "->|\\.|\\[|\\]" },
+            { "name": "string.quoted.single.fenom", "begin": "'", "end": "'", "patterns": [{ "match": "\\\\'", "name": "constant.character.escape.fenom" }] },
+            { "name": "string.quoted.double.fenom", "begin": "\"", "end": "\"", "patterns": [{ "match": "\\\\\"", "name": "constant.character.escape.fenom" }] },
+            { "name": "constant.numeric.fenom", "match": "\\b\\d+(?:\\.\\d+)?\\b" }
+          ]
+        }
+      ]
+    },
+    "fenomBareVariables": {
+      "patterns": [
+        {
+          "name": "variable.other.fenom",
+          "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "fenomExpressions": {
+      "patterns": [
+        {
+          "name": "meta.embedded.fenom.expression",
+          "begin": "\\{(?!\\*|\\{|\\s*\\/??\\s*(?:if|elseif|else|foreach|for|while|set|include|insert|extends|block|switch|case|default|break|continue|capture|literal|strip|macro|filter|try|catch)\\b)(?=\\s*['\"\\$\\(\\[]|\\s*\\w)",
+          "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.fenom" } },
+          "end": "\\}",
+          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.fenom" } },
+          "patterns": [
+            { "include": "#fenomSnippetName" },
+            { "include": "#fenomArrayKeys" },
+            { "name": "keyword.operator.pipe.fenom", "match": "\\|" },
+            { "name": "support.function.fenom.filter", "match": "(?<=\\|)\\s*[A-Za-z_][A-Za-z0-9_]*" },
+            { "name": "punctuation.separator.key-value.fenom", "match": "=>" },
+            { "name": "punctuation.accessor.fenom", "match": "->|\\.|\\[|\\]" },
+            { "name": "variable.other.fenom", "match": "\\$[A-Za-z_][A-Za-z0-9_]*" },
+            { "name": "keyword.operator.logical.fenom", "match": "\\b(and|or|not)\\b|==|!=|<=|>=|<|>" },
+            { "name": "keyword.operator.assignment.fenom", "match": "=" },
+            { "name": "keyword.operator.arithmetic.fenom", "match": "\\+|-|\\*|/|%|~|:" },
+            { "name": "constant.numeric.fenom", "match": "\\b\\d+(?:\\.\\d+)?\\b" },
+            { "name": "string.quoted.single.fenom", "begin": "'", "end": "'", "patterns": [{ "match": "\\\\'", "name": "constant.character.escape.fenom" }] },
+            { "name": "string.quoted.double.fenom", "begin": "\"", "end": "\"", "patterns": [{ "match": "\\\\\"", "name": "constant.character.escape.fenom" }] }
+          ]
+        }
+      ]
+    },
+    "fenomArrayKeys": {
+      "patterns": [
+        {
+          "name": "support.function.fenom.filter",
+          "match": "'[A-Za-z_][A-Za-z0-9_:-]*'(?=\\s*=>)"
+        }
+      ]
+    },
+    "fenomSnippetName": {
+      "patterns": [
+        {
+          "name": "entity.name.function.fenom.snippet",
+          "match": "'!?[A-Za-z_][A-Za-z0-9_:-]*'(?=\\s*\\|\\s*snippet\\b)"
+        }
+      ]
+    },
+    "fenomTags": {
+      "patterns": [
+        {
+          "name": "meta.embedded.fenom.tag",
+          "begin": "\\{\\s*\\/??\\s*(if|elseif|else|foreach|for|while|set|include|insert|extends|block|switch|case|default|break|continue|capture|literal|strip|macro|filter|try|catch)\\b",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.fenom" },
+            "1": { "name": "keyword.control.fenom" }
+          },
+          "end": "\\}",
+          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.fenom" } },
+          "patterns": [
+            { "name": "keyword.control.fenom", "match": "\\b(if|elseif|else|foreach|for|while|switch|case|default|try|catch|break|continue)\\b" },
+            { "name": "keyword.other.fenom", "match": "\\b(set|include|insert|extends|block|capture|literal|strip|macro|filter)\\b" },
+            { "include": "#fenomSnippetName" },
+            { "include": "#fenomArrayKeys" },
+            { "name": "variable.other.fenom", "match": "\\$[A-Za-z_][A-Za-z0-9_]*" },
+            { "name": "keyword.operator.logical.fenom", "match": "\\b(and|or|not)\\b|==|!=|<=|>=|<|>" },
+            { "name": "keyword.operator.assignment.fenom", "match": "=" },
+            { "name": "keyword.operator.pipe.fenom", "match": "\\|" },
+            { "name": "support.function.fenom.filter", "match": "(?<=\\|)\\s*[A-Za-z_][A-Za-z0-9_]*" },
+            { "name": "punctuation.separator.key-value.fenom", "match": "=>" },
+            { "name": "punctuation.accessor.fenom", "match": "->|\\.|\\[|\\]" },
+            { "name": "string.quoted.single.fenom", "begin": "'", "end": "'", "patterns": [{ "match": "\\\\'", "name": "constant.character.escape.fenom" }] },
+            { "name": "string.quoted.double.fenom", "begin": "\"", "end": "\"", "patterns": [{ "match": "\\\\\"", "name": "constant.character.escape.fenom" }] },
+            { "name": "constant.numeric.fenom", "match": "\\b\\d+(?:\\.\\d+)?\\b" }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>MODX Fenom</string>
+  <key>scopeName</key>
+  <string>text.html.modx-fenom</string>
+  <key>fileTypes</key>
+  <array>
+    <string>tpl</string>
+  </array>
+  <key>patterns</key>
+  <array>
+    <dict>
+      <key>include</key>
+      <string>text.html.basic</string>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>comment.block.fenom</string>
+      <key>begin</key>
+      <string>\{\*</string>
+      <key>end</key>
+      <string>\*\}</string>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>meta.embedded.modx.tag.doublebracket</string>
+      <key>begin</key>
+      <string>\[\[</string>
+      <key>end</key>
+      <string>\]\]</string>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>meta.embedded.modx.tag.doublecurly</string>
+      <key>begin</key>
+      <string>\{\{</string>
+      <key>end</key>
+      <string>\}\}</string>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>meta.embedded.fenom.tag</string>
+      <key>begin</key>
+      <string>\{\s*\/??\s*(if|elseif|else|foreach|for|while|set|include|insert|extends|block|switch|case|default|break|continue|capture|literal|strip|macro|filter|try|catch)\b</string>
+      <key>end</key>
+      <string>\}</string>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>meta.embedded.fenom.expression</string>
+      <key>begin</key>
+      <string>\{(?!\*|\{|\s*\/??\s*(?:if|elseif|else|foreach|for|while|set|include|insert|extends|block|switch|case|default|break|continue|capture|literal|strip|macro|filter|try|catch)\b)(?=\s*['"\$\(\[]|\s*\w)</string>
+      <key>end</key>
+      <string>\}</string>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>meta.embedded.fenom.variable</string>
+      <key>begin</key>
+      <string>\{(?=\$)</string>
+      <key>end</key>
+      <string>\}</string>
+    </dict>
+  </array>
+</dict>
+</plist>
