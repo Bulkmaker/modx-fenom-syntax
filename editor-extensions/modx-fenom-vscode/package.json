@@ -2,7 +2,7 @@
   "name": "modx-fenom-syntax",
   "displayName": "MODX + Fenom Syntax",
   "description": "Syntax highlighting for MODX tags ([[...]], {{...}}) and Fenom templates in .tpl files.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "local",
   "private": true,
   "engines": {
@@ -23,6 +23,11 @@
         "language": "modx-fenom",
         "scopeName": "text.html.modx-fenom",
         "path": "./syntaxes/modx-fenom.tmLanguage.json"
+      },
+      {
+        "scopeName": "modx-fenom.injection.json-string",
+        "path": "./syntaxes/modx-fenom-injection.tmLanguage.json",
+        "injectTo": ["text.html.modx-fenom"]
       }
     ],
     "snippets": [

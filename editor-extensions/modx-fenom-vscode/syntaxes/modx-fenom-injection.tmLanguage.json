@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "modx-fenom.injection.json-string",
+  "injectionSelector": "L:source.json string.quoted.double.json, L:source.json string.quoted.single.json",
+  "patterns": [
+    {
+      "name": "meta.embedded.modx.tag.doublebracket.in-json",
+      "begin": "\\[\\[",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.modx" } },
+      "end": "\\]\\]",
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.modx" } },
+      "patterns": [
+        { "name": "keyword.operator.modx.uncached", "match": "!" },
+        { "name": "entity.name.function.modx", "match": "(?<=\\[\\[!?)([A-Za-z_][A-Za-z0-9_:-]*)" },
+        { "name": "variable.other.modx.placeholder", "match": "(?<=\\[\\[)(\\+|\\*|#|\\^|~)[A-Za-z0-9_.:-]+" }
+      ]
+    },
+    {
+      "name": "meta.embedded.modx.tag.doublecurly.in-json",
+      "begin": "\\{\\{",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.modx" } },
+      "end": "\\}\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.modx" } },
+      "patterns": [
+        { "name": "entity.name.function.modx", "match": "([A-Za-z_][A-Za-z0-9_:-]*)" }
+      ]
+    },
+    {
+      "name": "meta.embedded.fenom.variable.in-json",
+      "begin": "\\{(?=\\$)",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.fenom" } },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.fenom" } },
+      "patterns": [
+        { "name": "variable.other.fenom", "match": "\\$[A-Za-z_][A-Za-z0-9_]*" },
+        { "name": "keyword.operator.pipe.fenom", "match": "\\|" },
+        { "name": "support.function.fenom.filter", "match": "(?<=\\|)\\s*[A-Za-z_][A-Za-z0-9_]*" },
+        { "name": "punctuation.accessor.fenom", "match": "->|\\.|\\[|\\]" },
+        { "name": "string.quoted.single.fenom", "begin": "'", "end": "'", "patterns": [{ "match": "\\\\'", "name": "constant.character.escape.fenom" }] },
+        { "name": "string.quoted.double.fenom", "begin": "\"", "end": "\"", "patterns": [{ "match": "\\\\\"", "name": "constant.character.escape.fenom" }] }
+      ]
+    },
+    {
+      "name": "meta.embedded.fenom.expression.in-json",
+      "begin": "\\{(?!\\*|\\{|\\s*\\/??\\s*(?:if|elseif|else|foreach|for|while|set|include|insert|extends|block|switch|case|default|break|continue|capture|literal|strip|macro|filter|try|catch)\\b)(?=\\s*['\"\\$\\(\\[]|\\s*\\w)",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.fenom" } },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.fenom" } },
+      "patterns": [
+        { "name": "entity.name.function.fenom.snippet", "match": "'!?[A-Za-z_][A-Za-z0-9_:-]*'(?=\\s*\\|\\s*snippet\\b)" },
+        { "name": "support.function.fenom.filter", "match": "'[A-Za-z_][A-Za-z0-9_:-]*'(?=\\s*=>)" },
+        { "name": "keyword.operator.pipe.fenom", "match": "\\|" },
+        { "name": "support.function.fenom.filter", "match": "(?<=\\|)\\s*[A-Za-z_][A-Za-z0-9_]*" },
+        { "name": "variable.other.fenom", "match": "\\$[A-Za-z_][A-Za-z0-9_]*" },
+        { "name": "punctuation.accessor.fenom", "match": "->|\\.|\\[|\\]" },
+        { "name": "string.quoted.single.fenom", "begin": "'", "end": "'", "patterns": [{ "match": "\\\\'", "name": "constant.character.escape.fenom" }] },
+        { "name": "string.quoted.double.fenom", "begin": "\"", "end": "\"", "patterns": [{ "match": "\\\\\"", "name": "constant.character.escape.fenom" }] }
+      ]
+    }
+  ]
+}

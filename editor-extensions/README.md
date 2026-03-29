@@ -15,6 +15,8 @@
 - Выбери папку `editor-extensions/modx-fenom-vscode`
 - Перезапусти редактор (или Reload Window)
 
+**JSON-LD** (`<script type="application/ld+json">`): внутри JSON-строк подсвечиваются вставки Fenom (`{$var}`) и MODX (`[[...]]`, `{{...}}`) — см. injection-грамматику в `modx-fenom-vscode/syntaxes/modx-fenom-injection.tmLanguage.json`.
+
 ## JetBrains (PhpStorm / WebStorm)
 
 Папка: `editor-extensions/modx-fenom-textmate`

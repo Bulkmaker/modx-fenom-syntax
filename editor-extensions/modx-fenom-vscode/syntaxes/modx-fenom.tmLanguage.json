@@ -4,6 +4,7 @@
   "scopeName": "text.html.modx-fenom",
   "patterns": [
     { "include": "text.html.basic" },
+    { "include": "#jsonLdScriptBlocks" },
     { "include": "#scriptBlocks" },
     { "include": "#styleBlocks" },
     { "include": "#fenomComment" },
@@ -14,11 +15,27 @@
     { "include": "#fenomBareVariables" }
   ],
   "repository": {
+    "jsonLdScriptBlocks": {
+      "patterns": [
+        {
+          "name": "meta.embedded.block.json-ld.modx-fenom",
+          "begin": "(?i)(<script\\b[^>]*\\btype\\s*=\\s*[\"']application/ld\\+json[\"'][^>]*>)",
+          "beginCaptures": {
+            "1": { "name": "meta.tag.script.html" }
+          },
+          "end": "(?i)(</script\\s*>)",
+          "endCaptures": {
+            "1": { "name": "meta.tag.script.html" }
+          },
+          "patterns": [{ "include": "source.json" }]
+        }
+      ]
+    },
     "scriptBlocks": {
       "patterns": [
         {
           "name": "meta.embedded.block.javascript.modx-fenom",
-          "begin": "(?i)(<script\\b[^>]*>)",
+          "begin": "(?i)(<script\\b(?![^>]*\\btype\\s*=\\s*[\"']application/ld\\+json[\"'])[^>]*>)",
           "beginCaptures": {
             "1": { "name": "meta.tag.script.html" }
           },
