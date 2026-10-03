@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>$schema</key>
+	<string>https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json</string>
+	<key>injectionSelector</key>
+	<string>L:text.html.modx-fenom string.quoted.double.html, L:text.html.modx-fenom string.quoted.single.html</string>
+	<key>patterns</key>
+	<array>
+		<dict>
+			<key>include</key>
+			<string>text.html.modx-fenom#fenomComment</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>text.html.modx-fenom#modxTags</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>text.html.modx-fenom#fenomTags</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>text.html.modx-fenom#fenomVariables</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>text.html.modx-fenom#fenomExpressions</string>
+		</dict>
+	</array>
+	<key>scopeName</key>
+	<string>modx-fenom.injection.html-string</string>
+</dict>
+</plist>

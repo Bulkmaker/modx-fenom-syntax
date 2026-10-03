@@ -19,11 +19,23 @@
 
 ## JetBrains (PhpStorm / WebStorm)
 
-Папка: `editor-extensions/modx-fenom-textmate`
+Папки:
+- `editor-extensions/modx-fenom-textmate/MODX-Fenom.tmbundle`
+- `editor-extensions/modx-fenom-vscode` (WebStorm умеет импортировать папки VS Code extension, где есть `package.json`)
 
 Установка:
+- Settings → Plugins → проверь, что включён плагин **TextMate Bundles**
 - Settings → Editor → TextMate Bundles
-- `+` → Add Bundle → выбери `editor-extensions/modx-fenom-textmate/MODX-Fenom.tmbundle`
+- `+` → Add Bundle → выбери одну из папок выше
 - Apply / OK
+- Перезапусти IDE, если подсветка не подхватилась сразу
 - Открой `.tpl` и при необходимости выбери язык вручную (нижний статусбар → File Type)
 
+Что поддерживается:
+- подсветка HTML + Fenom/MODX в `.tpl`
+- подсветка Fenom/MODX внутри HTML-атрибутов в кавычках: `class="..."`, `href="..."`, `src="..."`, `alt="..."`
+
+Если `.tpl` открылся как Plain Text / HTML:
+- Settings → Editor → File Types
+- найди тип, который перехватил `*.tpl`, и убери это расширение оттуда
+- затем открой файл заново, чтобы его забрал TextMate bundle

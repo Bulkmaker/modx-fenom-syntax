@@ -25,6 +25,11 @@
         "path": "./editor-extensions/modx-fenom-vscode/syntaxes/modx-fenom.tmLanguage.json"
       },
       {
+        "scopeName": "modx-fenom.injection.html-string",
+        "path": "./editor-extensions/modx-fenom-vscode/syntaxes/modx-fenom-html-strings.injection.tmLanguage.json",
+        "injectTo": ["text.html.modx-fenom"]
+      },
+      {
         "scopeName": "modx-fenom.injection.json-string",
         "path": "./editor-extensions/modx-fenom-vscode/syntaxes/modx-fenom-injection.tmLanguage.json",
         "injectTo": ["text.html.modx-fenom"]

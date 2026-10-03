@@ -37,3 +37,10 @@
 ## JetBrains
 
 См. [editor-extensions/README.md](editor-extensions/README.md).
+
+Коротко для WebStorm:
+
+1. Убедись, что включён встроенный плагин **TextMate Bundles**.
+2. Открой `Settings → Editor → TextMate Bundles`.
+3. Добавь либо `editor-extensions/modx-fenom-textmate/MODX-Fenom.tmbundle`, либо папку `editor-extensions/modx-fenom-vscode`.
+4. Если `.tpl` не подхватился автоматически, проверь `Settings → Editor → File Types` и убери конфликтующее сопоставление для `*.tpl`.

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "modx-fenom.injection.html-string",
+  "injectionSelector": "L:text.html.modx-fenom string.quoted.double.html, L:text.html.modx-fenom string.quoted.single.html",
+  "patterns": [
+    { "include": "text.html.modx-fenom#fenomComment" },
+    { "include": "text.html.modx-fenom#modxTags" },
+    { "include": "text.html.modx-fenom#fenomTags" },
+    { "include": "text.html.modx-fenom#fenomVariables" },
+    { "include": "text.html.modx-fenom#fenomExpressions" }
+  ]
+}
